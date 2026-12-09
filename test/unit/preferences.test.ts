@@ -350,6 +350,19 @@ describe("reply footer default", () => {
   });
 });
 
+describe("Agent steps button default", () => {
+  it("shows the Agent steps button by default and keeps it on for invalid values", () => {
+    expect(DEFAULT_PREFERENCES.showTimelineLevelPill).toBe(true);
+    expect(parsePreferences({}).showTimelineLevelPill).toBe(true);
+    for (const showTimelineLevelPill of [null, "false", 0, 1, {}]) {
+      expect(preferencesSchema.parse({ showTimelineLevelPill }).showTimelineLevelPill).toBe(true);
+    }
+    expect(parsePreferences({ showTimelineLevelPill: false, timelineLevel: "detailed" }))
+      .toMatchObject({ showTimelineLevelPill: false, timelineLevel: "detailed" });
+    expect(storedPart(parsePreferences({ showTimelineLevelPill: false })).showTimelineLevelPill).toBe(false);
+  });
+});
+
 describe("table text selection default", () => {
   it("keeps phone table cell text selection off by default and preserves opt-in", () => {
     expect(DEFAULT_PREFERENCES.tableTextSelection).toBe(false);

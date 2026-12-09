@@ -118,7 +118,7 @@ Paseo 在桌面、网页、iOS 和 Android 上运行的是同一个插件。Bett
 
 ### 工作过程
 
-「工作过程」决定聊天里显示每一轮的多少内容。它在设置的「通用」分组里，也是 Paseo 输入框旁边的一个 pill，还可以用 `/bp-timeline` 命令切换（`1`、`2`、`3` 选择对应档位，不带参数则依次切换）；和其他设置一样，连接同一主机的所有客户端共用：
+「工作过程」决定聊天里显示每一轮的多少内容。它在设置的「通用」分组里，也是 Paseo 输入框旁边的一个 pill，还可以用 `/bp-timeline` 命令切换（`1`、`2`、`3` 选择对应档位，不带参数则依次切换）；和其他设置一样，连接同一主机的所有客户端共用。档位下方的「在输入框上方显示按钮」可以隐藏这个 pill：
 
 - **简洁：** 只看对话和结果。工具调用、思考、待办和上下文压缩行都隐藏；提问、计划、agent 通知和 Oh My Pi 的后台任务仍然显示。
 - **标准**（默认）：一轮里成功的读取、编辑、写入和命令收进一张工作卡片，放在这一轮最终回复的上方（运行中时在最新一行下方）。失败的调用和命令、子 agent、通过 Paseo 启动的 agent、提问和计划仍各占一行；思考隐藏。编辑只有在「回复使用插件 Markdown」开启时才会收进卡片，因为卡片挂在回复上。
@@ -583,7 +583,7 @@ Paseo 仍会绘制原生权限提示，并负责允许和拒绝操作。agent �
 
 **设置 → 插件 → Better Paseo**，页面 **设置**。页面分「聊天展示」「任务看板」和「版本」三个标签；前两个标签顶部有任务看板开关。在聊天展示标签里，一段用时间线组件绘制的示例对话会实时跟随每一项修改：宽窗口下显示在选项旁边，其他情况显示在选项上方；其中 Read 行的悬停预览常驻展开。在网页和桌面上，预览标题栏的「桌面端 / 移动端」切换可以按 iOS 样式、手机宽度绘制同一段对话，并使用你选的行内代码颜色。父选项关闭时，子选项变灰；某个平台用不上的选项在该平台上隐藏；「恢复全部默认设置」需要再点一次确认。
 
-**通用 → 优化对话时间线** 默认开启。关闭后整个聊天交给 Paseo 和其他插件，并隐藏「工作过程」以及工具调用、间距、消息和悬停预览分组。Tasks 看板和翻译不受此设置影响。
+**通用 → 优化对话时间线** 默认开启。关闭后整个聊天交给 Paseo 和其他插件，并隐藏「工作过程」的档位以及工具调用、间距、消息和悬停预览分组。Tasks 看板和翻译不受此设置影响。
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/RoundRedDot/better-paseo/releases/download/media-assets/media--docs--images--settings-zh-dark.png"><img alt="设置页与实时预览" src="https://github.com/RoundRedDot/better-paseo/releases/download/media-assets/media--docs--images--settings-zh-light.png"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/RoundRedDot/better-paseo/releases/download/media-assets/media--docs--images--settings-tools-zh-dark.png"><img alt="块字号设置与实时预览" src="https://github.com/RoundRedDot/better-paseo/releases/download/media-assets/media--docs--images--settings-tools-zh-light.png"></picture>
@@ -594,6 +594,7 @@ Paseo 仍会绘制原生权限提示，并负责允许和拒绝操作。agent �
 | 通用 | 语言 | 跟随 Paseo | 设置页、Tasks 看板和时间线上插件自己的文字使用英文或简体中文。跟随 Paseo 时使用 Paseo 的语言；Paseo 跟随系统时使用设备语言。 |
 | 通用 | 文件打开方式 | 系统应用 | 点按文件时在 daemon 主机上用什么打开：系统应用，或主机上已安装的编辑器（Cursor、VS Code、Zed、Xcode、JetBrains 系列等）。文件夹和任何会被执行的文件仍按系统方式定位。见[打开文件](#打开文件)。 |
 | 通用 | 工作过程 | 标准 | 简洁、标准或详细，见[工作过程](#工作过程)。选「简洁」时，工具调用分组收在「仍要调整」后面。 |
+| 通用 | 工作过程：在输入框上方显示按钮 | 开 | Paseo 输入框旁边的工作过程 pill。关闭只隐藏 pill，不改变已选档位；仍可在通用设置或用 `/bp-timeline` 切换。 |
 | 外观 | 强调色 | 主题 | 跟随 Paseo 主题，或选玫瑰、Claude 陶土、琥珀、翠绿、锌灰、午夜蓝、Ghostty 浅蓝、紫罗兰、纯黑。只替换强调色。 |
 | 外观 | 界面字体 | 跟随 Paseo | Paseo 的界面字体、Inter（仅网页，由 daemon 下发）或系统字体。 |
 | 外观 | 移动端行内代码 | 深灰 | iOS 和 Android 上行内代码的文字颜色：深灰、珊瑚红、Claude 陶土、琥珀、翠绿、绿、午夜蓝、蓝、紫、纯黑。网页端保留灰色底块。 |

@@ -244,6 +244,31 @@ describe("block details settings", () => {
   });
 });
 
+describe("Agent steps button setting", () => {
+  it.each([
+    ["en", true, "Agent steps", "Show button above composer"],
+    ["en", false, "Agent steps", "Show button above composer"],
+    ["zh", true, "工作过程", "在输入框上方显示按钮"],
+    ["zh", false, "工作过程", "在输入框上方显示按钮"],
+  ] as const)("toggles the button under Agent steps in %s with the chat on=%s, leaving the level", async (language, chatEnabled, title, label) => {
+    updateEnhancerPreferences({ language, chatEnabled, timelineLevel: "detailed" });
+    const renderer = await renderPage();
+    try {
+      const toggle = () => switchControl(renderer.root, `${title} · ${label}`);
+      // The level choice is chat-only; the button stays up with the chat off, so its switch does too.
+      expect(choiceGroup(renderer.root, title) !== undefined).toBe(chatEnabled);
+      expect(toggle().props.accessibilityState.checked).toBe(true);
+      act(() => toggle().props.onPress());
+      expect(toggle().props.accessibilityState.checked).toBe(false);
+      expect(getEnhancerPreferences()).toMatchObject({ showTimelineLevelPill: false, timelineLevel: "detailed", chatEnabled });
+      act(() => toggle().props.onPress());
+      expect(getEnhancerPreferences().showTimelineLevelPill).toBe(true);
+    } finally {
+      act(() => renderer.unmount());
+    }
+  });
+});
+
 describe("reply footer setting", () => {
   it.each([["en", "Reply footer"], ["zh", "回复信息栏"]] as const)("toggles the reply footer in %s and follows the markdown switch", async (language, label) => {
     updateEnhancerPreferences({ language });

@@ -299,6 +299,45 @@ describe("timeline level pill", () => {
     remove();
   });
 
+  it("hides existing and new pills without changing the level or replacing them", () => {
+    updateEnhancerPreferences({ language: "en", timelineLevel: "detailed" });
+    const client = fakeClient();
+    const control = createTimelineLevelControl(client);
+    try {
+      control.request("a1", "w1");
+      expect(client.pills[0]!.button.visible).toBe(true);
+      updateEnhancerPreferences({ showTimelineLevelPill: false });
+      expect(getEnhancerPreferences().timelineLevel).toBe("detailed");
+      expect(client.pills[0]!.button.visible).toBe(false);
+      expect(client.pills[0]!.removed).toBe(false);
+      // A pill added while the button is off starts hidden.
+      control.request("a2", "w2");
+      expect(client.pills[1]!.button).toMatchObject({ visible: false, label: "Detailed" });
+      // A level change still reaches the hidden pills, so they are right once shown again.
+      updateEnhancerPreferences({ timelineLevel: "simple" });
+      for (const pill of client.pills) expect(pill.button).toMatchObject({ visible: false, label: "Simple" });
+      updateEnhancerPreferences({ showTimelineLevelPill: true });
+      for (const pill of client.pills) expect(pill.button).toMatchObject({ visible: true, label: "Simple" });
+      expect(client.pills).toHaveLength(2);
+    } finally {
+      control.remove();
+    }
+  });
+
+  it("keeps the pills hidden when /bp-timeline changes the level", () => {
+    updateEnhancerPreferences({ language: "en", showTimelineLevelPill: false });
+    const client = fakeClient();
+    const remove = installTimelineLevelControl(client as never);
+    try {
+      const command = client.commands.find((entry) => entry.name === "bp-timeline")!;
+      command.onSubmit({ args: "3", agent: { id: "a1", workspaceId: "w1" } } as never);
+      expect(getEnhancerPreferences()).toMatchObject({ timelineLevel: "detailed", showTimelineLevelPill: false });
+      expect(client.pills[0]!.button).toMatchObject({ visible: false, label: "Detailed" });
+    } finally {
+      remove();
+    }
+  });
+
   it("leaves the pills alone when an unrelated preference changes", () => {
     const client = fakeClient();
     const control = createTimelineLevelControl(client);

@@ -210,7 +210,8 @@ highlighting, image reads, opening files and the plugin's own find bar.
 
 **Agent steps** sets how much of each turn the chat shows. It sits under **General** in the
 settings, in a pill beside Paseo's message box and behind the `/bp-timeline` command (`1`, `2` or `3`
-picks a level, nothing cycles), and like every setting it is shared by all clients of the host:
+picks a level, nothing cycles), and like every setting it is shared by all clients of the host. The
+pill can be hidden with **Show button above composer** under the levels:
 
 - **Simple:** the conversation and its results. Tool calls, reasoning, checklists and compaction
   rows are hidden; questions, plans, agent notices and Oh My Pi's background jobs stay.
@@ -969,7 +970,7 @@ with iOS styling and the inline-code colour you picked. Options whose parent is 
 options a platform cannot use are hidden there, and **Reset** asks for a second press.
 
 **General → Enhance conversation timeline** is on by default. Off leaves the whole chat to Paseo and other plugins,
-and hides Agent steps and the Tool calls, Spacing, Messages and Hover previews groups. The Tasks board and translation do not depend on it.
+and hides the Agent steps levels and the Tool calls, Spacing, Messages and Hover previews groups. The Tasks board and translation do not depend on it.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/RoundRedDot/better-paseo/releases/download/media-assets/media--docs--images--settings-dark.png"><img alt="Settings page with its live preview" src="https://github.com/RoundRedDot/better-paseo/releases/download/media-assets/media--docs--images--settings-light.png"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://github.com/RoundRedDot/better-paseo/releases/download/media-assets/media--docs--images--settings-tools-dark.png"><img alt="Block text size setting with its live preview" src="https://github.com/RoundRedDot/better-paseo/releases/download/media-assets/media--docs--images--settings-tools-light.png"></picture>
@@ -980,6 +981,7 @@ and hides Agent steps and the Tool calls, Spacing, Messages and Hover previews g
 | General | Language | Follow Paseo | English or 简体中文 for the settings page, the Tasks board and the timeline's own words. Follow Paseo uses Paseo's language, or the device's when Paseo follows the system. |
 | General | Open files with | System app | The app a file press opens on the daemon's host: the system app, or one of the editors installed there (Cursor, VS Code, Zed, Xcode, the JetBrains IDEs and others). Folders and anything that would run keep the system's reveal. See [Opening files](#opening-files). |
 | General | Agent steps | Standard | Simple, Standard or Detailed; see [Agent steps](#agent-steps). At Simple the Tool calls group folds behind **Adjust anyway**. |
+| General | Agent steps: Show button above composer | On | The Agent steps pill beside Paseo's message box. Off hides only the pill and keeps the level; General and `/bp-timeline` still change it. |
 | Appearance | Accent colour | Theme | Follow the Paseo theme, or Rose, Claude, Amber, Jade, Zinc, Midnight, Ghostty, Violet or Pure black. Only the accent changes. |
 | Appearance | Interface font | Follow Paseo | Paseo's interface font, Inter (web only, fetched from the daemon) or the system face. |
 | Appearance | Inline code on mobile | Dark grey | Text colour of inline code on iOS and Android: Dark grey, Coral, Claude, Amber, Jade, Green, Midnight, Blue, Violet or Pure black. Web keeps its grey chip. |
